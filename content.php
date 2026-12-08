@@ -339,7 +339,10 @@ if (isset($_GET['request']) && $_GET['request'] == 'html') {
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
     <link rel="icon" href="./images/favicon.ico" type="image/x-icon"/>
     <link rel="shortcut icon" href="./images/favicon.ico" type="image/x-icon"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="theme-color" content="#00838f"/>
     <link rel="stylesheet" type="text/css" href="./css/framework.css"/>
+    <link rel="stylesheet" type="text/css" href="./css/mobile.css"/>
     <script src="./js/jquery-1.7.2.min.js" type="text/javascript" charset="utf-8"></script>
     <script src="./js/modernizr.2.06.js" type="text/javascript" charset="utf-8"></script>
     <script src="./js/adminpanel.js" type="text/javascript" charset="utf-8"></script>
@@ -440,6 +443,7 @@ if ($include_php == "upload") {
             ?>
 </header>
 <div class="clear"></div>
+<button type="button" class="m-toggle" onclick="document.getElementById('menuContainer').classList.toggle('open')">&#9776; Menu</button>
 <div id="menuContainer">
     <div id="menuFrame">
         <div id="menuHead">

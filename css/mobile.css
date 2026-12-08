@@ -1,0 +1,52 @@
+/* Paparan telefon (Android/iOS) untuk Streamers Panel - dimuat selepas framework.css */
+.m-toggle { display: none; }
+@media (max-width: 900px) {
+  html, body { -webkit-text-size-adjust: 100%; }
+  body { background: #2f3438 !important; font-size: 15px; }
+  #mainContainer { width: 100% !important; left: 0 !important; margin: 0 !important; border: 0 !important;
+    box-shadow: none !important; background: #53b5c4; min-height: 100vh; padding-bottom: 12px; box-sizing: border-box; }
+  header, #header { width: auto !important; height: auto !important; padding: 10px 12px 6px; display: flex;
+    align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  header .logo, .header.logo { position: static !important; width: auto !important; margin: 0 !important; padding: 0 !important; }
+  header .logo img { max-height: 44px; width: auto; }
+  header .profileStatus, .profileStatus { position: static !important; width: auto !important; margin: 0 !important;
+    padding: 6px 10px !important; font-size: 12px; border-radius: 8px; }
+  .m-toggle { display: block; width: calc(100% - 24px); margin: 6px 12px; padding: 12px 14px; font-size: 16px;
+    font-weight: 600; text-align: left; color: #fff; background: #00838f; border: 0; border-radius: 10px; }
+  #menuContainer { width: auto !important; float: none !important; margin: 0 !important; display: none; }
+  #menuContainer.open { display: block; }
+  #menuFrame { margin: 6px 12px !important; border-radius: 12px; overflow: hidden; }
+  #menuFrame a { display: block; padding: 11px 6px; }
+  #rightFrame { width: auto !important; float: none !important; margin: 0 !important; }
+  #content, #content.box, section#content { width: auto !important; float: none !important; margin: 8px 12px !important;
+    padding: 6px 10px !important; border-radius: 12px !important; box-sizing: border-box; overflow-x: auto; }
+  #primary_login { width: auto !important; margin: 0 12px !important; }
+  .logo_login { width: auto !important; padding: 10px 0 !important; text-align: center; }
+  .logo_login a { margin-left: 0 !important; }
+  .box { overflow-x: auto; }
+  .box h2 { margin-left: -10px !important; margin-right: -10px !important; font-size: 15px; }
+  .input_field { display: block; margin-bottom: 12px; }
+  .input_field label { text-align: left !important; display: block; float: none !important; width: auto !important; margin-bottom: 4px; }
+  input, select, textarea, input.loginfield, input[type=text], input[type=password], input[type=number] {
+    max-width: 100%; box-sizing: border-box; font-size: 16px !important; min-height: 42px; }
+  input.loginfield { width: 100% !important; height: auto !important; padding: 8px 10px !important; }
+  input[type=submit], input[type=button], button, .button { min-height: 44px; padding: 8px 16px; font-size: 16px; border-radius: 8px; }
+  table { display: block; overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+  img { max-width: 100%; height: auto; }
+  .main_top_menu { height: auto !important; }
+  .main_short { width: auto !important; float: none !important; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .main_short > div { width: auto !important; float: none !important; height: 110px !important; margin: 0 !important;
+    padding: 6px !important; box-sizing: border-box; background-size: 56px auto; background-position: center 34px;
+    background-color: #fafafa; border: 1px solid #ccc; border-radius: 12px; }
+  .main_short > div span { font-size: 12px; font-weight: 600; display: block; }
+  .tool_top_menu { height: auto !important; display: block !important; }
+  .main_shorttool { width: auto !important; float: none !important; height: auto !important; padding: 0 0 8px !important; }
+  .main_righttool { display: none !important; }
+  .main_right, aside { width: auto !important; float: none !important; height: auto !important; margin: 10px 0 0 !important; padding-bottom: 8px !important; }
+  #infoBox { display: none; }
+  footer, #footer { width: auto !important; text-align: center; padding: 8px; color: #fff; }
+  .error, .notifi, .correct, .error_log, .correct_log { margin: 8px 12px !important; width: auto !important;
+    border-radius: 10px; box-sizing: border-box; }
+  .clear { clear: both; }
+}
+@media (max-width: 380px) { .main_short { grid-template-columns: repeat(2, 1fr); } }

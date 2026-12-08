@@ -89,7 +89,10 @@ if (isset($loggedin) && $loggedin == TRUE) {
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
     <link rel="icon" href="./images/favicon.ico" type="image/x-icon"/>
     <link rel="shortcut icon" href="./images/favicon.ico" type="image/x-icon"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="theme-color" content="#00838f"/>
     <link rel="stylesheet" type="text/css" href="./css/framework.css"/>
+    <link rel="stylesheet" type="text/css" href="./css/mobile.css"/>
     <!--[if IE]>
     <style type="text/css">
         input.loginfield {
