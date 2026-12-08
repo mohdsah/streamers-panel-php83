@@ -9,7 +9,7 @@ $o = getopt('', array('db-host::', 'db-name:', 'db-user:', 'db-pass:', 'admin-us
 foreach (array('db-name', 'db-user', 'db-pass', 'admin-user', 'admin-pass') as $k) { if (empty($o[$k])) { fwrite(STDERR, "Tiada --$k\n"); exit(1); } }
 if (strlen($o['admin-pass']) < 8) { fwrite(STDERR, "Kata laluan admin minimum 8 aksara\n"); exit(1); }
 $dbHost = isset($o['db-host']) ? $o['db-host'] : 'localhost';
-$title = isset($o['title']) ? $o['title'] : 'Streamers Panel';
+$title = isset($o['title']) ? $o['title'] : 'GeMiniFm Panel';
 $dns = isset($o['host']) ? $o['host'] : '127.0.0.1';
 
 $pdo = new PDO("mysql:host=$dbHost;dbname={$o['db-name']};charset=utf8mb4", $o['db-user'], $o['db-pass'], array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));

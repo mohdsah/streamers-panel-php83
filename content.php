@@ -599,7 +599,7 @@ if (count($correc) > 0) {
 <div class="clear"></div>
 <footer>
  <p>
-                Shoutcast Control Panel | Copyright 2017
+                GeMiniFm Server Radio &copy; 2026 <!-- Berdasarkan Streamers Panel (CC BY-SA 3.0), lihat NOTICE.md -->
 
 
             </p>   

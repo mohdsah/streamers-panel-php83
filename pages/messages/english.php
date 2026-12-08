@@ -41,7 +41,7 @@ $messages["admsrv_12"] = "Server News on Login Page";
 //
 //	General Variables
 $messages["g01"]		=   "V 1.2.3";
-$messages["g0"]		=		"Shoutcast Control Panel - ".$messages["g01"]."";
+$messages["g0"]		=		"GeMiniFm Panel - ".$messages["g01"]."";
 $messages["g1"]		=		"Database connection couldn't be established!";
 $messages["g2"]		=		"Database couldn't be found!";
 $messages["g3"]		=		"Site not found, please inform the administrator";
@@ -204,7 +204,7 @@ $messages["44"]		=		"Information";
 $messages["45"]		=		"ip and version info";
 $messages["46"]		=		"Username";
 $messages["47"]		=		"Server IP";
-$messages["48"]		=		"SCP-Version";
+$messages["48"]		=		"Versi Panel";
 $messages["49"]		=		"Please empty playlist and then add data"; 	// not used anymore, xml error on output
 $messages["49-1"]	=		"Support";
 //
@@ -814,7 +814,7 @@ $messages["dd16"]		=		"captcha off";
 //
 //admnews_bottom.php
 $messages["adm1"]		=		"Server News";
-$messages["adm2"]		=		"Shoutcast Control Panel - News Center, the messages you are deposited here on the home page!";
+$messages["adm2"]		=		"GeMiniFm Panel - News Center, the messages you are deposited here on the home page!";
 $messages["adm3"]		=		"Server News";
 $messages["adm4"]		=		"In each case the last 3 messages on the home page will be displayed.";
 $messages["adm5"]		=		"You have the option to leave a message to your customers";
@@ -831,7 +831,7 @@ $messages["urlformat1"]  =     "";
 //
 //	language credit
 $messages["564"]	=		"";
-$messages["564"]	=		'Shoutcast Control Panel';
+$messages["564"]	=		'GeMiniFm Panel';
 
 // ./pages/autodj_bottom.php sc_trans2
 $messages["sct1"]       =                 "Audio Format";
