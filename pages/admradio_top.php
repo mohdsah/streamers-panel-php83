@@ -117,6 +117,7 @@ if ($_GET['new'] == "server") {
 
 
 
+if (isset($_POST['portbase']) && is_numeric($_POST['portbase']) && is_dir('./temp/' . (int)$_POST['portbase'])) {
 if ($setting['os'] == 'linux') {
 $fileban = getcwd() . "/temp/" . $_POST['portbase'] ."/logs/banfile.ban";
 
@@ -193,6 +194,7 @@ if(is_dir( "/temp/" . $_POST['portbase'] ."/.htaccess")){ chmod( "/temp/" . $_PO
 $gzd = fopen($filehtaccess,"w");
 fwrite($gzd, $htaccess);
 fclose($gzd);     
+} // end guard
 
 
 
