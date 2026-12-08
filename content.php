@@ -340,9 +340,10 @@ if (isset($_GET['request']) && $_GET['request'] == 'html') {
     <link rel="icon" href="./images/favicon.ico" type="image/x-icon"/>
     <link rel="shortcut icon" href="./images/favicon.ico" type="image/x-icon"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <meta name="theme-color" content="#00838f"/>
+    <meta name="theme-color" content="#070e0b"/>
     <link rel="stylesheet" type="text/css" href="./css/framework.css"/>
     <link rel="stylesheet" type="text/css" href="./css/mobile.css"/>
+    <link rel="stylesheet" type="text/css" href="./css/theme.css"/>
     <script src="./js/jquery-1.7.2.min.js" type="text/javascript" charset="utf-8"></script>
     <script src="./js/modernizr.2.06.js" type="text/javascript" charset="utf-8"></script>
     <script src="./js/adminpanel.js" type="text/javascript" charset="utf-8"></script>
@@ -436,7 +437,7 @@ if ($include_php == "upload") {
 <div id="mainContainer">
 <header>
     <div class="header logo">
-        <a href="loadContent-main" title=""><img src="images/logo1.png" alt=""/></a>
+        <a class="brandbar" href="content.php" title=""><img src="images/gemini-logo.jpg" alt=""/><span>GeMiniFm<small>Panel Radio</small></span></a>
     </div>
         <span class="header profileStatus"><?php
             echo htmlspecialchars($messages["20"]) . ' <strong>' . htmlspecialchars($_SESSION['username']) . '</strong>&nbsp;(<a href="content.php?login=logout" title="Sign out">' . $messages["21"] . '</a>)</span>';

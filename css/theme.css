@@ -1,0 +1,100 @@
+/* Tema GeMiniFm untuk panel (sepadan dengan laman web radio). Dimuat terakhir. */
+:root{
+  --bg:#070e0b;--bg2:#0d1a15;--surface:#111f1a;--surface2:#182a23;--surface3:#1f362d;
+  --line:#25402f;--line2:#2f5340;--brand:#6fddab;--brand2:#3fb483;--brand-ink:#05140d;
+  --gold:#f0c674;--text:#eef5f0;--muted:#9bb2a6;--danger:#f08a7c;
+}
+html, body { background: var(--bg) !important; color: var(--text) !important;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif !important; }
+body { background-image: radial-gradient(900px 500px at 85% -5%, rgba(111,221,171,.10), transparent 60%) !important; background-attachment: fixed !important; }
+a, a:visited { color: var(--brand) !important; } a:hover { color: #fff !important; }
+#mainContainer { background: transparent !important; border: 0 !important; box-shadow: none !important; color: var(--text) !important; }
+header, #header { background: transparent !important; }
+
+/* logo */
+.brandbar { display: flex; align-items: center; gap: 12px; color: var(--text); font-weight: 800; font-size: 20px; letter-spacing: -.01em; text-decoration: none; }
+.brandbar img { width: 44px !important; height: 44px !important; border-radius: 12px; border: 1px solid var(--line2); }
+.brandbar small { display: block; font-weight: 500; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--brand); }
+.brandbar:hover { text-decoration: none !important; }
+.logo_login { text-align: center; padding-left: 0 !important; width: auto !important; }
+.logo_login .brandbar { justify-content: center; }
+header .logo, .header.logo { background: none !important; }
+
+/* status pengguna */
+.profileStatus, header .profileStatus { background: var(--surface2) !important; color: var(--muted) !important; border: 1px solid var(--line) !important;
+  border-radius: 999px !important; box-shadow: none !important; }
+.profileStatus strong { color: var(--text) !important; } .profileStatus a { color: var(--brand) !important; }
+
+/* kad / kotak */
+#menuFrame, #content, #primary_login #content, .box, .box.borderRadius {
+  background: var(--surface) !important; color: var(--text) !important; border: 1px solid var(--line) !important;
+  border-radius: 18px !important; box-shadow: 0 20px 50px -20px rgba(0,0,0,.7) !important; }
+.box { border: 0 !important; background: transparent !important; box-shadow: none !important; }
+#menuHead, #menuHead span, #headContent, #headContent_under, #infoBox, #navHead { color: var(--text) !important; background: transparent !important; }
+#menuFrame * { border-color: var(--line) !important; }
+#menuFrame a { color: var(--text) !important; } #menuFrame a:hover { color: var(--brand) !important; text-decoration: none; }
+h1, h2, h3, h4, label, p, span, td, th, legend, li { color: inherit; }
+.box h2, #navHead h2, #menuFrame h2, .nav_title, #navHead > span:first-child {
+  background: linear-gradient(135deg, var(--brand2), var(--brand)) !important; color: var(--brand-ink) !important;
+  border-radius: 10px !important; letter-spacing: .06em !important; font-weight: 800 !important; }
+#navHead, .navHead { background: transparent !important; }
+#navHead * , .nav_title * { background-image: none; }
+#navHead span, #navHead h2 span { color: var(--brand-ink) !important; }
+.field_desc, .box p, p { color: var(--muted) !important; }
+fieldset { border-color: var(--line2) !important; } legend { color: var(--brand) !important; }
+
+/* borang */
+input[type=text], input[type=password], input[type=number], input[type=email], select, textarea,
+input.loginfield, input.mediumfield, input.smallfield, input.bigfield, input.uploadfield, select.formselect {
+  background: var(--bg2) !important; color: var(--text) !important; border: 1px solid var(--line2) !important;
+  border-radius: 12px !important; box-shadow: none !important; }
+input:focus, select:focus, textarea:focus { border-color: var(--brand) !important; outline: 2px solid rgba(111,221,171,.35) !important; }
+select option { background: var(--bg2); color: var(--text); }
+input[disabled], input[readonly] { opacity: .7; }
+input[type=submit], input[type=reset], input[type=button], button:not(.m-toggle), .submit, .button, input.loginsubmit, a.button {
+  background: var(--brand) !important; color: var(--brand-ink) !important; border: 0 !important; border-radius: 999px !important;
+  font-weight: 700 !important; text-shadow: none !important; box-shadow: none !important; background-image: none !important; }
+input[type=submit]:hover, input[type=reset]:hover, .submit:hover, .button:hover, input.loginsubmit:hover { background: #8ceabf !important; }
+input[type=reset] { background: var(--surface3) !important; color: var(--text) !important; }
+
+/* jadual */
+table, .upload_table, .ip_table { color: var(--text) !important; }
+th, thead tr, thead td, table tr:first-child th { background: var(--surface2) !important; color: var(--brand) !important; background-image: none !important; border-color: var(--line) !important; }
+td { border-color: var(--line) !important; background-color: transparent !important; color: var(--text) !important; }
+tr:nth-child(even) td, .ip_table_under, .ip_table_under td { background: rgba(255,255,255,.03) !important; }
+.ip_table:hover, .ip_table:hover td, .upload_table:hover, .upload_table:hover td, tr:hover > td { background: var(--surface2) !important; }
+table, td, th { border-color: var(--line) !important; }
+#primary_login .box, .upload_table_show { background: transparent !important; }
+
+/* notifikasi */
+.correct, .correct_log { background: rgba(111,221,171,.14) !important; color: var(--brand) !important; border: 1px solid rgba(111,221,171,.4) !important; border-radius: 12px !important; background-image: none !important; box-shadow: none !important; }
+.error, .error_log { background: rgba(240,138,124,.14) !important; color: var(--danger) !important; border: 1px solid rgba(240,138,124,.4) !important; border-radius: 12px !important; background-image: none !important; box-shadow: none !important; }
+.notifi, .secretkey { background: rgba(240,198,116,.13) !important; color: var(--gold) !important; border: 1px solid rgba(240,198,116,.4) !important; border-radius: 12px !important; background-image: none !important; box-shadow: none !important; }
+.correct h2, .error h2, .notifi h2, .correct_log h2, .error_log h2 { background: none !important; color: inherit !important; margin: 0 !important; padding: 8px 12px !important; letter-spacing: 0 !important; font-size: 15px !important; }
+
+/* ikon pintasan (halaman utama) */
+.main_short > div, ._shortcut_user, ._shortcut_auto, ._shortcut_cont, ._shortcut_main, ._shortcut_mp3u, ._shortcut_sett, ._shortcut_radi, ._shortcut_cust,
+._shortcut_sett_adm, ._shortcut_radi_adm, ._shortcut_cust_adm { background-color: var(--surface2) !important; border: 1px solid var(--line) !important; border-radius: 14px !important; }
+.main_short > div span, .main_short > div a { color: var(--text) !important; }
+.main_short > div:hover { border-color: var(--brand) !important; }
+
+/* kotak maklumat */
+.main_right, .main_righttool, aside { background: var(--surface2) !important; background-image: none !important; border: 1px solid var(--line) !important; border-radius: 14px !important; box-shadow: none !important; }
+.main_right h2, .main_righttool h2 { background-color: transparent !important; background-image: none !important; color: var(--brand) !important; }
+.main_right p, .main_righttool p { color: var(--muted) !important; }
+
+footer, #footer { background: transparent !important; border-top: 1px solid var(--line) !important; }
+footer p, footer a, #footer p { color: var(--muted) !important; }
+#contentload { background-color: var(--surface3) !important; }
+hr { border-color: var(--line) !important; }
+.m-toggle { background: var(--surface2) !important; color: var(--brand) !important; border: 1px solid var(--line2) !important; }
+::selection { background: var(--brand); color: var(--brand-ink); }
+
+/* pembetulan kontras */
+.main_shorttool, .contact_top_menu, .tool_top_menu { color: var(--muted) !important; }
+#content div, #content li, #content dd, #content dt { color: inherit; }
+#content { color: var(--text) !important; }
+.main_short > div { background-color: #f2f7f4 !important; }
+.main_short > div span, .main_short > div span a, .main_short > div a { color: #0b2a1b !important; font-weight: 700; }
+.main_short > div:hover { background-color: #fff !important; }
+#navHead, #menuFrame span, #menuFrame b { background-color: transparent !important; }

@@ -90,9 +90,10 @@ if (isset($loggedin) && $loggedin == TRUE) {
     <link rel="icon" href="./images/favicon.ico" type="image/x-icon"/>
     <link rel="shortcut icon" href="./images/favicon.ico" type="image/x-icon"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <meta name="theme-color" content="#00838f"/>
+    <meta name="theme-color" content="#070e0b"/>
     <link rel="stylesheet" type="text/css" href="./css/framework.css"/>
     <link rel="stylesheet" type="text/css" href="./css/mobile.css"/>
+    <link rel="stylesheet" type="text/css" href="./css/theme.css"/>
     <!--[if IE]>
     <style type="text/css">
         input.loginfield {
@@ -108,7 +109,7 @@ if (isset($loggedin) && $loggedin == TRUE) {
 <div id="mainContainer">
     <div id="header_top">
         <div class="header logo_login">
-            <a href="index.php" title=""><img src="images/logo1.png" alt=""/></a>
+            <a class="brandbar" href="index.php" title=""><img src="images/gemini-logo.jpg" alt=""/><span>GeMiniFm<small>Panel Radio</small></span></a>
         </div>
     </div>
     <div id="primary_login">
