@@ -6,8 +6,8 @@ DEST="${1:-/var/www/streamers}"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 [ -d "$DEST/files/linux" ] || { echo "Folder $DEST/files/linux tiada."; exit 1; }
 URLS=(
-  "http://download.nullsoft.com/shoutcast/tools/sc_serv_1.9.8_Linux.tar.gz"
   "http://mirror.lchost.net/download.nullsoft.com/shoutcast/tools/sc_serv_1.9.8_Linux.tar.gz"
+  "http://download.nullsoft.com/shoutcast/tools/sc_serv_1.9.8_Linux.tar.gz"
 )
 ok=0
 for u in "${URLS[@]}"; do
@@ -21,7 +21,7 @@ BIN="$(find "$TMP" -type f -name sc_serv | head -1)"
 file "$BIN" | grep -q ELF || { echo "Bukan binari Linux."; exit 1; }
 chmod +x "$BIN"
 VER="$(timeout 5 "$BIN" /nonexistent.conf 2>&1 | head -5 || true)"
-echo "$VER" | grep -q "v1\.9" || { echo "Versi tidak dikenali:"; echo "$VER"; exit 1; }
+echo "$VER" | grep -q "1998-2004 Nullsoft" || { echo "Versi tidak dikenali:"; echo "$VER"; exit 1; }
 install -m 755 "$BIN" "$DEST/files/linux/sc_serv.bin"
 chown www-data:www-data "$DEST/files/linux/sc_serv.bin" 2>/dev/null || true
 echo "Shoutcast v1.9.8 dipasang di $DEST/files/linux/sc_serv.bin"
