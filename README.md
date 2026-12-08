@@ -22,8 +22,7 @@ Selepas itu jalankan `certbot --apache -d <hos>` untuk HTTPS.
 - Banyak pertanyaan SQL asal masih menyambung teks (dilindungi emulasi magic_quotes, bukan parameter penuh).
   Jangan dedahkan panel ke internet tanpa sekatan: gunakan HTTPS dan, jika boleh, hadkan IP / kata laluan Apache.
 - Halaman Playlist / DJ / AutoDJ tidak disemak mendalam.
-- Binari `sc_serv` lama (32-bit, 2017) mungkin tidak berfungsi; pasang pustaka i386 (skrip cuba) atau
-  muat turun sc_serv2 64-bit terkini dari shoutcast.com dan letak di `files/linux/`.
+- Panel kini menjana konfigurasi Shoutcast DNAS v1.9.8 dan memasang binari v1 (32-bit) melalui `install-shoutcast-v1.sh`. v1: tiada kata laluan admin berasingan (guna `password`), tiada akaun DJ berbilang. AutoDJ (`sc_trans`) belum disesuaikan.
 - Pada RAM 1 GB, panel + Shoutcast + AutoDJ akan sempit; elakkan AutoDJ jika boleh.
 
 ## Pasang satu baris (repo awam)

@@ -55,9 +55,10 @@ systemctl restart mariadb
 # --- fail panel ---
 mkdir -p "$DEST"
 cp -a "$SRC"/. "$DEST"/
-rm -f "$DEST/install-panel.sh"
+rm -f "$DEST/install-panel.sh" "$DEST/install-shoutcast-v1.sh"
 chmod +x "$DEST"/files/linux/*.bin "$DEST"/files/linux/*.sh 2>/dev/null || true
 mkdir -p "$DEST/temp" "$DEST/uploads"
+bash "$SRC/install-shoutcast-v1.sh" "$DEST" || echo "AMARAN: Shoutcast v1 tidak dipasang; jalankan: sudo bash $SRC/install-shoutcast-v1.sh"
 
 # --- pangkalan data ---
 mysql -e "CREATE DATABASE IF NOT EXISTS streamers CHARACTER SET utf8 COLLATE utf8_general_ci;

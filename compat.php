@@ -181,3 +181,26 @@ function sap_login($username, $password) {
     }
     return $row;
 }
+
+/**
+ * Shoutcast DNAS v1 (1.9.8): hanya kunci yang difahami v1 ditulis ke sc_serv.conf.
+ * v1 tiada adminpassword berasingan (kata laluan admin = password), tiada djport/streamid/yp2.
+ */
+function sap_v1_conf($row) {
+    $allow = array('portbase','maxuser','password','logfile','realtime','screenlog','showlastsongs','tchlog','weblog',
+        'w3cenable','w3clog','banfile','ripfile','srcip','destip','yport','namelookups','autodumpusers',
+        'autodumpsourcetime','contentdir','introfile','titleformat','urlformat','publicserver','allowrelay',
+        'allowpublicrelay','metainterval');
+    $out = "";
+    foreach ($allow as $k) {
+        if (!isset($row[$k])) continue;
+        $v = trim((string)$row[$k]);
+        if ($v === '') continue;
+        $v = str_replace(array("\r", "\n"), '', $v);
+        $out .= $k . '=' . $v . "\n";
+    }
+    if (isset($row['relayport']) && (int)$row['relayport'] > 0 && !empty($row['relayserver']) && $row['relayserver'] !== 'empty') {
+        $out .= 'relayport=' . (int)$row['relayport'] . "\n" . 'relayserver=' . str_replace(array("\r","\n"), '', $row['relayserver']) . "\n";
+    }
+    return $out;
+}
