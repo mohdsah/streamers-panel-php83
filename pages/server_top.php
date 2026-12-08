@@ -41,7 +41,7 @@ foreach (mysql_fetch_array($settingsq) as $key => $pref) {
 				$errors[] = "<h2>".$messages["175"]."</h2>";
 			}
 			else {
-	$connection = @fsockopen($setting['host_add'], mysql_result($radioport,0), $errno, $errstr, 1);
+	$connection = @fsockopen('127.0.0.1', mysql_result($radioport,0), $errno, $errstr, 1);
 			if (!$connection) {
 			}
 			else {
@@ -59,7 +59,7 @@ foreach (mysql_fetch_array($settingsq) as $key => $pref) {
 					}
 				}
 			}
-			$connection = @fsockopen($setting['host_add'], mysql_result($radioport,0), $errno, $errstr, 1)  or $php_err .= "server doa";
+			$connection = @fsockopen('127.0.0.1', mysql_result($radioport,0), $errno, $errstr, 1)  or $php_err .= "server doa";
 			if ($connection) {
 				$notifi[] = "<h2>".$messages["177"]."</h2>";
 			}
@@ -147,7 +147,7 @@ if (isset($_GET['view'])) {
                 $errors[] = "<h2>" . $messages["512"] . "</h2>";
             }
             else {
-                $connection = @fsockopen($setting['host_add'], mysql_result($radioport, 0), $errno, $errstr, 1)  or $php_err .= "server doa";
+                $connection = @fsockopen('127.0.0.1', mysql_result($radioport, 0), $errno, $errstr, 1)  or $php_err .= "server doa";
                 if ($connection) {
                     $notifi[] = "<h2>" . $messages["513"] . "</h2>";
                 }
@@ -209,7 +209,7 @@ if (isset($_GET['view'])) {
         }
         if (isset($_GET['action']) && $_GET['action'] == "stop") {
             $radioport = mysql_query("SELECT portbase FROM servers WHERE id='" . $_GET['view'] . "'");
-            $connection = @fsockopen($setting['host_add'], mysql_result($radioport, 0), $errno, $errstr, 1);
+            $connection = @fsockopen('127.0.0.1', mysql_result($radioport, 0), $errno, $errstr, 1);
             if (!$connection) {
                 $errors[] = "<h2>" . $messages["519"] . "</h2>";
             }

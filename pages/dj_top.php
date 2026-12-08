@@ -54,7 +54,7 @@ if (isset($_GET['id'])) {
     }
     if (mysql_result($autopid_check_sql, 0) != "9999999") {
         if ($_GET['action'] == "restart") {
-            $connection = @fsockopen($setting['host_add'], mysql_result($radioport, 0), $errno, $errstr, 1)  or $php_err .= "server doa";
+            $connection = @fsockopen('127.0.0.1', mysql_result($radioport, 0), $errno, $errstr, 1)  or $php_err .= "server doa";
             if ($connection) {
                 fputs($connection, "GET /7.html HTTP/1.0\r\nUser-Agent: XML Getter (Mozilla Compatible)\r\n\r\n");
                 while (!feof($connection))

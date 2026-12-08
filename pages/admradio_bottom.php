@@ -81,7 +81,7 @@ if (stripos($_SERVER['PHP_SELF'], 'content.php') === false) {
             echo '-' . $negative_background_pos . 'px 0px;"></div></td>
 								<td valign="center">';
 
-if (!@$fp = fsockopen($setting['host_add'], $data['portbase'], $errno, $errstr, 1)){
+if (!@$fp = fsockopen('127.0.0.1', $data['portbase'], $errno, $errstr, 1)){
 $online = '1';
 } else {
 $online = '';

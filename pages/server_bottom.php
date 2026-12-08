@@ -101,7 +101,7 @@ if (!isset($_GET['manage'])) {
 									}
 								}
 								$negative_background_pos = ($actual_dir_size/$data['webspace'])*120;
-if (!@$fp = fsockopen($setting['host_add'], $data['portbase'], $errno, $errstr, 1)){
+if (!@$fp = fsockopen('127.0.0.1', $data['portbase'], $errno, $errstr, 1)){
 $online = '1';
 } else {
 $online = '';

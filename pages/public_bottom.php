@@ -84,7 +84,7 @@ $select = mysql_query("SELECT * FROM servers WHERE sitepublic='1' ORDER BY id AS
 							<td><a href="http://'.$setting['host_add'].':'.$data['portbase'].'/" target="_blank">'.$data['portbase'].'</a></td>
 							<td><a href="http://'.$setting['host_add'].':'.$data['portbase'].'/" target="_blank">'.$data['owner'].'</a></td><td>
 				';
-						if (shoutcastcheck("".$setting['host_add']."", "".$data['portbase']."", 1)) {
+						if (shoutcastcheck("127.0.0.1", "".$data['portbase']."", 1)) {
 							echo "<a class=\"selector\" href=\"http://".$setting['host_add'].":".$data['portbase']."/listen.pls\" TITLE=\"This Server is Broadcasting. Click to listen\">".$messages["431"]."</a>";
 						}
 						else {
