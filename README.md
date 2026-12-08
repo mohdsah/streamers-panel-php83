@@ -25,3 +25,7 @@ Selepas itu jalankan `certbot --apache -d <hos>` untuk HTTPS.
 - Binari `sc_serv` lama (32-bit, 2017) mungkin tidak berfungsi; pasang pustaka i386 (skrip cuba) atau
   muat turun sc_serv2 64-bit terkini dari shoutcast.com dan letak di `files/linux/`.
 - Pada RAM 1 GB, panel + Shoutcast + AutoDJ akan sempit; elakkan AutoDJ jika boleh.
+
+## Pasang satu baris (repo awam)
+    curl -fsSL https://raw.githubusercontent.com/mohdsah/streamers-panel-php83/main/install.sh | sudo bash -s -- --title "GeMiniFm" --admin-user admin
+Repo Private: `git clone` dengan token, kemudian `cd streamers-panel-php83 && sudo bash install.sh --title "GeMiniFm"`.

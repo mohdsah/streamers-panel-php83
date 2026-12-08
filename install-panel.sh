@@ -5,6 +5,7 @@ set -euo pipefail
 [ "$(id -u)" = 0 ] || { echo "Jalankan sebagai root"; exit 1; }
 SRC="$(cd "$(dirname "$0")" && pwd)"
 DEST=/var/www/streamers
+[ -f "$DEST/database.php" ] && { echo "Panel sudah dipasang; dihentikan."; exit 1; }
 TITLE="Streamers Panel"; ADMIN_USER="admin"; DOMAIN=""
 while [ $# -gt 0 ]; do case "$1" in
   --title) TITLE="$2"; shift 2;; --admin-user) ADMIN_USER="$2"; shift 2;; --domain) DOMAIN="$2"; shift 2;;
