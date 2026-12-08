@@ -204,3 +204,28 @@ function sap_v1_conf($row) {
     }
     return $out;
 }
+
+/**
+ * Hentikan server radio dengan pasti: TERM pada PID, tunggu port tertutup, jika masih hidup cari proses
+ * mengikut laluan fail konfigurasi (pkill -f) dan akhirnya KILL. Mengembalikan true jika port sudah tertutup.
+ */
+function sap_kill_radio($server_id) {
+    $q = mysql_query("SELECT portbase, pid FROM servers WHERE id='" . mysql_real_escape_string((string)(int)$server_id) . "'");
+    if (!$q || mysql_num_rows($q) == 0) return false;
+    $port = (int)mysql_result($q, 0, 'portbase');
+    $pid = trim((string)mysql_result($q, 0, 'pid'));
+    if ($port < 1 || $port > 65535) return false;
+    $isOpen = function () use ($port) {
+        $c = @fsockopen('127.0.0.1', $port, $en, $es, 0.5);
+        if ($c) { fclose($c); return true; }
+        return false;
+    };
+    if ($pid !== '' && ctype_digit($pid)) { shell_exec('kill ' . $pid . ' 2>&1'); }
+    for ($i = 0; $i < 8 && $isOpen(); $i++) usleep(500000);
+    $pat = escapeshellarg('temp/' . $port . '/conf/sc_serv.conf');
+    if ($isOpen()) { shell_exec('pkill -TERM -f ' . $pat . ' 2>&1'); for ($i = 0; $i < 8 && $isOpen(); $i++) usleep(500000); }
+    if ($isOpen()) { shell_exec('pkill -KILL -f ' . $pat . ' 2>&1'); for ($i = 0; $i < 6 && $isOpen(); $i++) usleep(500000); }
+    $closed = !$isOpen();
+    if ($closed) { mysql_query("UPDATE servers SET pid='' WHERE id='" . mysql_real_escape_string((string)(int)$server_id) . "'"); }
+    return $closed;
+}

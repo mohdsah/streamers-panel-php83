@@ -250,10 +250,10 @@ if (isset($_GET['view'])) {
                          if ($messages["shell"] == 'ssh2'){
                              $connection = ssh2_connect('localhost', $setting['ssh_port']);
                              ssh2_auth_password($connection, '' . base64_decode($setting['ssh_user']) . '', '' . base64_decode($setting['ssh_pass']) . '');
-                             $ssh2_exec_com = ssh2_exec($connection, 'kill ' . mysql_result($pid, 0));
+                             sap_kill_radio($_GET['view']);
                              sleep(1);
                          }elseif($messages["shell"] == 'shellexec'){
-                             $output = shell_exec("kill " . mysql_result($pid, 0));
+                             sap_kill_radio($_GET['view']);
                              sleep(1);
                          }
                     }
@@ -337,13 +337,13 @@ if (isset($_GET['view'])) {
                         if ($setting["shellset"] == 'ssh2'){
                             $connection = ssh2_connect('localhost', $setting['ssh_port']);
                             ssh2_auth_password($connection, ''.base64_decode($setting['ssh_user']).'', ''.base64_decode($setting['ssh_pass']).'');
-                            $ssh2_exec_com = ssh2_exec($connection, 'kill '.mysql_result($pid,0));
+                            sap_kill_radio($_GET['view']);
                             sleep(2);
 
                         }elseif($setting["shellset"] == 'shellexec'){
 
 
-                            $output = shell_exec("kill " . mysql_result($pid, 0));
+                            sap_kill_radio($_GET['view']);
                             sleep(2);
 
 
@@ -415,7 +415,7 @@ if (isset($_GET['manage'])) {
 
 $connection = ssh2_connect('localhost', $setting['ssh_port']);
                             ssh2_auth_password($connection, ''.base64_decode($setting['ssh_user']).'', ''.base64_decode($setting['ssh_pass']).'');
-                            $ssh2_exec_com = ssh2_exec($connection, 'kill '.mysql_result($pid, 0));
+                            sap_kill_radio($_GET['view']);
                             sleep(2);
 $errors[] = "<h2>Server gestoppt</h2>";
 
@@ -427,7 +427,7 @@ $errors[] = "<h2>Server gestoppt</h2>";
 
                 
 elseif($setting["shellset"] == 'shellexec'){
-                    $output = shell_exec("kill " . mysql_result($pid, 0));
+                    sap_kill_radio($_GET['view']);
                     sleep(1);
                 }
             }
