@@ -1,0 +1,9 @@
+Options -Indexes
+<FilesMatch "^(database\.php|compat\.php|schema\.sql|setup\.php|functions\.php|meekrodb.*\.php|Requests\.php|.*\.(sql|log|conf|bak))$">
+    Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "same-origin"
+</IfModule>
