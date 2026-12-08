@@ -27,6 +27,7 @@
 
 
 
+require_once __DIR__ . '/compat.php';
 //Verbindung
 if (!include("database.php"))
     die("database.php could not be loaded!");
@@ -49,7 +50,6 @@ DB::$dbName = $database;
 
 sendUsageStatisticsIfAllowed();
 
-require_once __DIR__ . '/compat.php';
 session_start();
 
 $captcha_sql = mysql_query("SELECT language FROM settings WHERE id='0'");
