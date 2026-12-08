@@ -568,7 +568,7 @@ if ($include_php == "upload") {
        <?PHP
 
 
-if (count($errors) > 0) {
+if (!empty($errors) && count($errors) > 0) {
     foreach ($errors as $errors_cont)
         $errors_list .= "<div class=\"error\">" . $errors_cont . "</div>";
     echo ($errors_list);

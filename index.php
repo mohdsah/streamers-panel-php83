@@ -110,12 +110,13 @@ if (isset($loggedin) && $loggedin == TRUE) {
     </div>
     <div id="primary_login">
 		<?PHP
-if (count($error) > 0) {
+$error_list = $correct_list = "";
+if (!empty($error) && count($error) > 0) {
     foreach ($error as $error_cont)
         $error_list .= "<div class=\"error_log\">" . $error_cont . "</div>";
     echo ($error_list);
 }
-if (count($correct) > 0) {
+if (!empty($correct) && count($correct) > 0) {
     foreach ($correct as $correct_cont)
         $correct_list .= "<div class=\"correct_log\">" . $correct_cont . "</div>";
     echo ($correct_list);
